@@ -1,0 +1,954 @@
+<!-- 
+    ===================================================================
+    BỘ CÔNG CỤ HỖ TRỢ PHÒNG KINH TẾ (PKT) - TỐI ƯU HÓA THẨM MỸ DẢI THÔNG BÁO TĨNH
+    ===================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Công Cụ Tác Nghiệp Pháp Lý</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter for Professional look -->
+    <style>
+        /* Tải Font Times New Roman cho Marquee và TTHC */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Times+New+Roman:wght@400;700&display=swap');
+        
+        /* ------------------------------------------------------------- */
+        /* UI/UX VÀ MÀU SẮC SANG TRỌNG (FINAL) */
+        /* ------------------------------------------------------------- */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937; 
+            min-height: 100vh;
+            overflow-y: auto; 
+            scroll-behavior: smooth;
+            /* NỀN BODY - SỬ DỤNG HÌNH ẢNH "Web01.jpg" */
+            background-image: url('https://content-fetcher-urls.googleusercontent.com/uploaded:Web01.jpg-07d7f515-ebae-4e43-8405-c585fd2763c6'); 
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        /* BANNER CHÍNH */
+        .header-soft-glow {
+            animation: color-shift 20s ease infinite; 
+            background: url('https://content-fetcher-urls.googleusercontent.com/uploaded:unnamed 01.jpg-1f2c36f3-e581-40c1-b5c7-06d42d765d41') no-repeat center center;
+            background-size: cover; 
+            position: relative;
+            padding: 2.5rem 0;
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.4);
+        }
+        
+        .header-soft-glow::before {
+             content: '';
+             position: absolute;
+             top: 0;
+             left: 0;
+             right: 0;
+             bottom: 0;
+             background: linear-gradient(135deg, rgba(29, 78, 216, 0.4), rgba(124, 58, 237, 0.4)); 
+             z-index: 1;
+        }
+
+        .header-soft-glow > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes color-shift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 50%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* BANNER KẾ HOẠCH */
+        #data-cleaning-banner {
+            animation: plan-color-shift 10s ease infinite;
+            background: linear-gradient(90deg, #F97316, #EF4444, #8B5CF6);
+            background-size: 300% 100%;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.6);
+            font-weight: 800;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes plan-color-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .title-soft-glow {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+        
+        /* SỬA LỖI TIÊU ĐỀ CUỘN CỐ ĐỊNH */
+        #sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: #1d4ed8; 
+            color: white;
+            padding: 0.5rem 1rem;
+            border-bottom: 3px solid #60a5fa;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: opacity 0.3s ease-in-out;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* CARD STYLE (Giữ nguyên) */
+        .custom-card {
+            background-color: #ffffff; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* HIỆU ỨNG CHUNG CHO TẤT CẢ CÁC NÚT (TTHC, Func, Execute, Notebook) */
+        .button-with-effect {
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #d1d5db;
+        }
+        
+        .button-with-effect:hover {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6), 0 5px 15px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px); 
+            animation: tthc-float-glow 1.5s infinite alternate; 
+        }
+
+        @keyframes tthc-float-glow {
+            0% { transform: translateY(-3px) scale(1.0); }
+            100% { transform: translateY(-1px) scale(1.01); }
+        }
+
+        /* TECH LINE BORDER EFFECT - CHUNG */
+        .button-with-effect .border-line {
+            position: absolute;
+            background: linear-gradient(to right, transparent, #3B82F6, transparent);
+            z-index: 20;
+            opacity: 0;
+        }
+        .button-with-effect:not(:hover) .border-line {
+            opacity: 0 !important;
+        }
+
+        /* Top Line */
+        .button-with-effect .top-line { top: 0; left: 0; width: 100%; height: 2px; transform: translateX(-100%); }
+        .button-with-effect:hover .top-line { animation: tech-scan-h 0.8s linear forwards; }
+        @keyframes tech-scan-h {
+            0% { transform: translateX(-100%); opacity: 1; }
+            100% { transform: translateX(100%); opacity: 1; }
+        }
+
+        /* Right Line */
+        .button-with-effect .right-line { top: 0; right: 0; width: 2px; height: 100%; background: linear-gradient(to bottom, transparent, #3B82F6, transparent); transform: translateY(-100%); }
+        .button-with-effect:hover .right-line { animation: tech-scan-v 0.8s linear forwards; animation-delay: 0.2s; }
+        @keyframes tech-scan-v {
+            0% { transform: translateY(-100%); opacity: 1; }
+            100% { transform: translateY(100%); opacity: 1; }
+        }
+        
+        /* Bottom Line */
+        .button-with-effect .bottom-line { bottom: 0; right: 0; width: 100%; height: 2px; transform: translateX(100%); }
+        .button-with-effect:hover .bottom-line { animation: tech-scan-h 0.8s linear forwards reverse; animation-delay: 0.4s; }
+
+        /* Left Line */
+        .button-with-effect .left-line { bottom: 0; left: 0; width: 2px; height: 100%; background: linear-gradient(to top, transparent, #3B82F6, transparent); transform: translateY(100%); }
+        .button-with-effect:hover .left-line { animation: tech-scan-v 0.8s linear forwards reverse; animation-delay: 0.6s; }
+        
+        /* ------------------------------------------------------------- */
+        /* TTHC BUTTONS - CẤU TRÚC NGANG 4 CỘT (ĐÃ CĂN GIỮA, GIẢM FONT, THÊM HIỆU ỨNG CHỮ) */
+        /* ------------------------------------------------------------- */
+        .tthc-button {
+            height: auto; 
+            min-height: 50px; 
+            padding: 0.2rem 0.5rem;
+            display: grid; 
+            grid-template-columns: 1fr 3fr; 
+            align-items: center; 
+            justify-content: start;
+            text-align: center; /* Căn giữa nội dung toàn nút */
+            background-color: #f8fafc; 
+            color: #1f2937; 
+            font-family: 'Times New Roman', serif; 
+            font-weight: 700;
+        }
+
+        .tthc-button .icon-wrapper {
+            grid-column: 1 / 2;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 4px; 
+            transition: all 0.3s;
+            position: relative;
+        }
+        .tthc-button .icon {
+            width: 28px; 
+            height: 28px;
+            stroke: currentColor; 
+            animation: icon-glow-pulse 3s ease infinite alternate; /* Hiệu ứng tỏa sáng Icon */
+        }
+        .tthc-button:hover .icon {
+             animation: icon-color-shift 3s ease infinite alternate;
+        }
+        
+        /* Text Color Shift Animation (Màu sắc tươi sáng) */
+        @keyframes text-color-shift-light {
+            0% { color: #1D4ED8; } /* Blue */
+            33% { color: #059669; } /* Green */
+            66% { color: #DB2777; } /* Pink */
+            100% { color: #1D4ED8; }
+        }
+
+        /* Icon Glow Pulse (Tươi sáng công nghệ) */
+        @keyframes icon-glow-pulse {
+            0% { filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.8)); }
+            50% { filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.9)); }
+            100% { filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.8)); }
+        }
+        
+        /* Icon Color Shift (Màu sắc khi hover) */
+        @keyframes icon-color-shift {
+            0% { color: #DB2777; }
+            33% { color: #10b981; }
+            66% { color: #f59e0b; }
+            100% { color: #DB2777; }
+        }
+
+
+        .tthc-button .tthc-text {
+            grid-column: 2 / 3;
+            font-size: 1rem; /* text-base: -1 size */
+            line-height: 1.2;
+            word-break: break-word; 
+            white-space: normal;
+            display: block;
+            padding-left: 5px;
+            text-align: left; /* Giữ text căn trái để dễ đọc */
+            animation: text-color-shift-light 8s linear infinite alternate; /* Áp dụng hiệu ứng chữ */
+        }
+        
+        .tthc-button.selected .tthc-text {
+            color: white;
+            animation: none; /* Bỏ hiệu ứng khi được chọn */
+        }
+        
+        /* ------------------------------------------------------------- */
+        /* EXECUTE BUTTON CUSTOM EFFECTS */
+        /* ------------------------------------------------------------- */
+        .execute-button {
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.5); 
+            background-color: #1D4ED8;
+            color: white; 
+            position: relative;
+        }
+
+        .execute-button #button-text {
+            animation: color-shift-text 5s linear infinite;
+        }
+
+        .execute-button::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 3px solid transparent;
+            border-radius: 0.5rem;
+            animation: scan-circle-effect 3s linear infinite;
+            z-index: 0;
+            opacity: 0;
+        }
+        
+        .execute-button:hover::after, .execute-button.clicked::after {
+            opacity: 1;
+        }
+
+        /* Chữ tự đổi màu */
+        @keyframes color-shift-text {
+            0% { color: #fff; }
+            25% { color: #ffe600; } 
+            50% { color: #ff6347; } 
+            75% { color: #00ff00; } 
+            100% { color: #fff; }
+        }
+        
+        /* Hiệu ứng công nghệ chạy tròn liên tục (sử dụng border animation) */
+        @keyframes scan-circle-effect {
+            0% { transform: rotate(0deg); opacity: 0.5; border-color: #3B82F6 transparent transparent transparent; }
+            25% { border-color: #3B82F6 #3B82F6 transparent transparent; }
+            50% { transform: rotate(180deg); border-color: #3B82F6 #3B82F6 #3B82F6 transparent; }
+            75% { border-color: #3B82F6 #3B82F6 #3B82F6 #3B82F6; }
+            100% { transform: rotate(360deg); opacity: 0.5; border-color: #3B82F6 transparent transparent transparent; }
+        }
+        
+
+        /* --- DẢI THÔNG BÁO TĨNH (SỬA LẠI TỪ MARQUEE) --- */
+        .dynamic-marquee-container {
+            /* Dòng chữ tĩnh, căn giữa, không chạy */
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); 
+            animation: marquee-shadow 4s ease-in-out infinite alternate;
+            text-align: center; /* Căn giữa */
+            font-family: 'Times New Roman', serif; 
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 700;
+        }
+
+        @keyframes marquee-shadow {
+            0% { box-shadow: 0 0 10px rgba(29, 78, 216, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(29, 78, 216, 0.4); }
+        }
+        
+        /* Loại bỏ CSS Marquee cũ */
+        .dynamic-marquee-content {
+            display: inline;
+            animation: text-color-shift 10s ease infinite, 
+                       text-flow-scale 3s ease-in-out infinite alternate;
+            white-space: normal; /* Cho phép xuống dòng nếu quá dài */
+        }
+        
+        /* Loại bỏ keyframes text-move */
+        @keyframes text-color-shift {
+            0% { color: #DB2777; }
+            25% { color: #1D4ED8; }
+            50% { color: #059669; }
+            75% { color: #F59E0B; }
+            100% { color: #DB2777; }
+        }
+
+        @keyframes text-flow-scale {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.03); } /* Giảm nhẹ hiệu ứng scale */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <!-- BANNER TOP MỀM MẠI, UYỂN CHUYỂN, ĐỔI MÀU TỰ ĐỘNG -->
+    <header class="header-soft-glow rounded-xl mb-6 text-center">
+        <h1 class="text-4xl font-extrabold title-soft-glow text-white tracking-wider">
+            BỘ CÔNG CỤ HỖ TRỢ TÁC NGHIỆP PHÒNG KINH TẾ XÃ/PHƯỜNG
+        </h1>
+        <p class="text-sm mt-2 text-white/90">
+            Nội dung được xây dựng dựa trên cấu trúc dữ liệu và Hệ thống AI Suy luận Pháp lý do _(ducanh.bkcit)_ đang xây dựng và hoàn thiện
+        </p>
+    </header>
+
+    <!-- DẢI THÔNG BÁO TĨNH (Đã loại bỏ chạy, căn giữa, thêm cờ) -->
+    <div class="dynamic-marquee-container mb-6">
+        <span class="dynamic-marquee-content">
+            <span style="font-size: 1.25em;">🇻🇳</span> 
+            Chúng ta cùng Thượng tôn Hiến pháp và Pháp luật, tạo động lực đưa đất nước bước vào kỷ nguyên vươn mình của dân tộc. Tôi Yêu Việt Nam
+            <span style="font-size: 1.25em;">🇻🇳</span>
+        </span>
+    </div>
+
+    <!-- BANNER KẾ HOẠCH MỚI (x2 PROMINENCE) -->
+    <a href="https://chatgpt.com/share/68f0f670-d124-800b-b5dc-dc6284c57cdf" target="_blank" class="w-full block mb-10">
+        <div id="data-cleaning-banner" class="text-white text-center py-4 px-6 rounded-xl text-xl md:text-2xl tracking-wide">
+            Kế hoạch làm sạch Dữ liệu đất đai (90 Ngày)
+        </div>
+    </a>
+
+
+    <!-- TIÊU ĐỀ CUỘN CỐ ĐỊNH (Sticky Header) -->
+    <div id="sticky-header" class="hidden">
+        <p class="text-sm font-semibold">
+            Nội dung được xây dựng dựa trên cấu trúc dữ liệu và Hệ thống AI Suy luận Pháp lý do _(ducanh.bkcit)_ đang xây dựng và hoàn thiện
+        </p>
+    </div>
+
+    <!-- CONTAINER CHÍNH -->
+    <div class="max-w-7xl mx-auto space-y-10">
+
+        <!-- BƯỚC 1: CHỌN TTHC -->
+        <div class="custom-card p-8 rounded-xl">
+            <h2 class="text-2xl font-bold mb-5 text-center text-gray-700">
+                Bước 1: Chọn Thủ tục Hành chính (cấp xã/phường)
+            </h2>
+
+            <div id="tthc-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Dữ liệu TTHC được chèn bằng JS -->
+            </div>
+        </div>
+
+        <!-- BƯỚC 2: CHỌN HÀNH ĐỘNG CHỨC NĂNG -->
+        <div class="custom-card p-8 rounded-xl">
+            <h2 class="text-2xl font-bold mb-5 text-center text-gray-700">
+                Bước 2: Chọn Hành động Chức năng (Loại Tài liệu/Phân tích)
+            </h2>
+
+            <div id="action-list" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                <button data-action="Trình tự Thủ tục" class="func-button button-with-effect bg-blue-500 text-white py-3 px-2 rounded-lg" onclick="selectAction('Trình tự Thủ tục')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Trình tự Thủ tục
+                </button>
+                <button data-action="Hồ sơ, Giấy tờ" class="func-button button-with-effect bg-cyan-500 text-white py-3 px-2 rounded-lg" onclick="selectAction('Hồ sơ, Giấy tờ')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Hồ sơ, Giấy tờ
+                </button>
+                <button data-action="Công văn" class="func-button button-with-effect bg-green-500 text-white py-3 px-2 rounded-lg" onclick="selectAction('Công văn')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Công văn
+                </button>
+                <button data-action="Tờ trình" class="func-button button-with-effect bg-yellow-500 text-gray-800 py-3 px-2 rounded-lg" onclick="selectAction('Tờ trình')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Tờ trình
+                </button>
+                <button data-action="Báo cáo" class="func-button button-with-effect bg-red-500 text-white py-3 px-2 rounded-lg" onclick="selectAction('Báo cáo')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Báo cáo
+                </button>
+                <button data-action="Dự thảo Quyết định" class="func-button button-with-effect bg-purple-500 text-white py-3 px-2 rounded-lg" onclick="selectAction('Dự thảo Quyết định')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Dự thảo Quyết định
+                </button>
+                <button data-action="Rà soát Pháp lý" class="func-button button-with-effect bg-gray-600 text-white py-3 px-2 rounded-lg" onclick="selectAction('Rà soát Pháp lý')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    Rà soát Pháp lý
+                </button>
+            </div>
+        </div>
+
+        <!-- BƯỚC 3: NHẬP YÊU CẦU TÙY BIẾN -->
+        <div class="custom-card p-8 rounded-xl">
+            <h2 class="text-2xl font-bold mb-4 text-center text-gray-700">
+                Bước 3: Nhập Yêu cầu Tùy biến (Chi tiết công việc)
+            </h2>
+            
+            <textarea id="user-query-input" rows="2" placeholder="NHẬP YÊU CẦU CÔNG VIỆC... (Ví dụ: hiện trạng thửa đất, quy hoạch, thời điểm khai phá, tình trạng sử dụng đất ....)"
+                      class="w-full p-4 text-base bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-500 resize-none shadow-inner"></textarea>
+            
+            <div class="mt-5 flex justify-center">
+                <button id="execute-button" 
+                        class="execute-button button-with-effect text-white font-bold py-3 px-8 rounded-lg text-lg flex items-center justify-center disabled:opacity-50"
+                        onclick="this.classList.add('clicked'); setTimeout(() => this.classList.remove('clicked'), 1000);"
+                >
+                    <!-- Thẻ span bao quanh text để áp dụng hiệu ứng đổi màu chữ -->
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    <span id="button-text" class="relative z-10">XÂY DỰNG CÂU LỆNH</span>
+                    <div id="loading-spinner" class="spinner ml-3 hidden"></div>
+                </button>
+            </div>
+
+            <!-- HAI NÚT TRỢ LÝ MỚI -->
+            <div class="mt-4 flex flex-wrap justify-center gap-4">
+                <!-- Nút 1: Trợ lý PKT xã//phường -->
+                <button id="action-button-pkt" 
+                        class="notebook-button button-with-effect py-3 px-6 rounded-lg text-lg flex items-center" 
+                        onclick="packageAndExecute('pkt')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-7-9a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zm14 0a1 1 0 110 2h-6a1 1 0 110-2h6z" clip-rule="evenodd" />
+                    </svg>
+                    Trợ lý PKT xã//phường
+                </button>
+                
+                <!-- Nút 2: Trợ lý VP UBND xã -->
+                <button id="action-button-vp" 
+                        class="notebook-button button-with-effect bg-orange-500 hover:bg-orange-600 py-3 px-6 rounded-lg text-lg flex items-center" 
+                        onclick="packageAndExecute('vp')">
+                    <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-7-9a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zm14 0a1 1 0 110 2h-6a1 1 0 110-2h6z" clip-rule="evenodd" />
+                    </svg>
+                    Trợ lý VP UBND xã
+                </button>
+            </div>
+
+            <!-- THÊM FILE DỮ LIỆU NGUỒN (Vị trí giữ nguyên) -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <h3 class="text-lg font-bold text-gray-600 mb-3 text-center">
+                    Tích hợp Dữ liệu Nguồn Chuyên sâu
+                </h3>
+                <div class="mt-4 flex flex-wrap justify-center gap-4">
+                    <button id="btnAddFile" class="notebook-button button-with-effect bg-green-600 hover:bg-green-700 py-2 px-6 rounded-lg text-base flex items-center" onclick="alert('Mô phỏng: Tính năng này yêu cầu môi trường Backend để mở Drive Picker. Trong môi trường thực tế, Anh sẽ chọn file từ Google Drive để bổ sung nguồn cho NotebookLM.')">
+                        <span class="border-line top-line"></span><span class="border-line right-line"></span><span class="border-line bottom-line"></span><span class="border-line left-line"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5.5 10a.5.5 0 01.5-.5h4a.5.5 0 010 1H6a.5.5 0 01-.5-.5z" />
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 011-1h6a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V3zm2 1h4V3H5v1zm1 7a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H7a1 1 0 01-1-1v-5zm2 1h4v4H8v-4z" clip-rule="evenodd" />
+                        </svg>
+                        THÊM FILE DỮ LIỆU NGUỒN
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KHUNG KẾT QUẢ PROMPT TỐI ƯU (ĐỘNG) -->
+        <div class="custom-card p-8 rounded-xl">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-2xl font-bold text-gray-700">
+                    Câu lệnh được tối ưu hóa:
+                    <span id="selected-tthc-name" class="text-blue-600 font-extrabold ml-2"></span>
+                </h2>
+                <!-- NÚT COPY ĐÃ ĐƯỢC BỔ SUNG LẠI -->
+                <button id="copy-button" class="bg-gray-100 text-gray-700 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-200 transition duration-150 ease-in-out" onclick="copyPromptToClipboard()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4-4m0 0l-4 4m4-4V3" />
+                    </svg>
+                    <span id="copy-text">COPY CÂU LỆNH TỐI ƯU</span>
+                </button>
+            </div>
+            
+            <div id="result-container">
+                <!-- Thêm id cho div wrapper để bôi đen -->
+                <div id="generated-prompt-output" 
+                     class="text-gray-700 whitespace-pre-wrap text-sm max-h-[36rem] overflow-hidden shadow-inner cursor-pointer"
+                     onclick="selectText(this.id)">
+                    <p class="text-center text-gray-500 italic">
+                        Vui lòng hoàn thành đủ 3 bước để **XÂY DỰNG CÂU LỆNH** chuyên sâu...
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MINI-CHECKLIST CUỐI TRANG -->
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-gray-300">
+        <h3 class="text-xl font-bold text-red-600 mb-4">📌 Mini-checklist Tự kiểm tra Prompt</h3>
+        <ul class="space-y-3 text-sm text-gray-700 list-disc list-inside">
+            <li class="p-3 bg-white border border-gray-200 rounded-md shadow-sm flex items-start">
+                <span class="text-green-500 font-extrabold mr-2">✅</span> 
+                **Trích dẫn đủ Điều/Khoản/Điểm?** (Yêu cầu AI phải nêu rõ)
+            </li>
+            <li class="p-3 bg-white border border-gray-200 rounded-md shadow-sm flex items-start">
+                <span class="text-green-500 font-extrabold mr-2">✅</span> 
+                **Chuẩn thể thức NĐ30/2020?** (Yêu cầu AI áp dụng)
+            </li>
+            <li class="p-3 bg-white border border-gray-200 rounded-md shadow-sm flex items-start">
+                <span class="text-green-500 font-extrabold mr-2">✅</span> 
+                **Ưu tiên VB mới nhất (ghi rõ VB thay thế)?** (Cơ chế Suy luận Pháp lý đã tích hợp)
+            </li>
+            <li class="p-3 bg-white border border-gray-200 rounded-md shadow-sm flex items-start">
+                <span class="text-green-500 font-extrabold mr-2">✅</span> 
+                **Có checklist trích dẫn + tóm tắt pháp lý?** (Yêu cầu định dạng đầu ra)
+            </li>
+            <li class="p-3 bg-red-100 border border-red-300 rounded-md shadow-sm text-red-700 font-bold flex items-start">
+                <span class="text-red-700 font-extrabold mr-2">⚠️</span> 
+                **Đảm bảo dữ liệu an toàn thông tin mạng và Quy định về dữ liệu "Mật"?** (Kiểm tra lại nội dung trước khi dán vào AI)
+            </li>
+        </ul>
+        <p class="mt-8 text-sm text-gray-600 text-center">
+            Product by ducanh.bkcit<br>
+            090.1951.525 _Zalo 085.974.9525
+        </p>
+    </div>
+
+
+    <script>
+        // Notebook ID mới cho VP UBND
+        const NOTEBOOK_ID_VP = 'c5295e23-1ce8-4385-a622-46a9a7b23f90'; 
+        const NOTEBOOK_URL_VP = `https://notebooklm.google.com/notebook/${NOTEBOOK_ID_VP}`;
+
+        // PKT Notebook (Existing - renamed to PKT)
+        const NOTEBOOK_ID_PKT = '5cdbc2b5-c953-4d2c-a8f9-3676e0d55dfc'; 
+        const NOTEBOOK_URL_PKT = `https://notebooklm.google.com/notebook/${NOTEBOOK_ID_PKT}`;
+
+        // Danh sách 18 Thủ tục Hành chính Cấp Xã/Thị trấn
+        const tthcList = [
+            "1.013949 - Giao đất, cho thuê đất, chuyển mục đích sử dụng đất",
+            "1.013952 - Điều chỉnh quyết định giao đất, cho thuê đất",
+            "1.013953 - Cấp Giấy chứng nhận cho người nhận chuyển nhượng",
+            "1.013954 - Gia hạn, điều chỉnh thời hạn sử dụng đất",
+            "1.013955 - Chuyển đổi quyền sử dụng đất nông nghiệp",
+            "1.013956 - Chuyển nhượng, cho thuê, thừa kế, tặng cho",
+            "1.013957 - Đính chính Giấy chứng nhận đã cấp",
+            "1.013958 - Thu hồi Giấy chứng nhận đã cấp (theo yêu cầu)",
+            "1.013959 - Đăng ký biến động do thay đổi thông tin",
+            "1.013960 - Cấp Giấy chứng nhận lần đầu",
+            "1.013961 - Tách thửa, hợp thửa đất",
+            "1.013962 - Đăng ký góp vốn bằng quyền sử dụng đất",
+            "1.012818 - Thu hồi Giấy chứng nhận đã cấp không đúng quy định và cấp lại",
+            "1.013967 - Giải quyết tranh chấp đất đai thuộc thẩm quyền cấp xã",
+            "1.013975 - Hòa giải tranh chấp đất đai tại UBND cấp xã",
+            "1.012819 - Bồi thường, hỗ trợ khi Nhà nước thu hồi đất",
+            "1.012820 - Người SDĐ tự nguyện trả lại đất",
+            "1.012821 - Tặng cho QSDĐ vì mục đích giao thông, công cộng",
+        ];
+
+        // MAPPING ICON (Sử dụng SVG Path tương ứng với các icon Lucide)
+        const tthcIcons = {
+            "1.013949": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>', // Map
+            "1.013952": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5l-3 3v4.2l-4.5 4.5l-3-3v4.2L4.5 19l-3 3"></path><path d="M22 13a4.5 4.5 0 0 1-9 0"></path><path d="M16 5l-1.4 1.4"></path><path d="M10 11l-1.4 1.4"></path></svg>', // Edit/Adjust (FilePen)
+            "1.013953": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l2 2l4-4"></path></svg>', // FileCheck (Certificate)
+            "1.013954": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>', // Clock
+            "1.013955": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>', // Exchange
+            "1.013956": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18s-3 3-5 5L2 18s3-3 5-5m10 5s3 3 5 5l-5 5s-3-3-5-5M8 6h.01M16 6h.01M12 2v4M12 18v4"></path></svg>', // Users/Transfer (Handshake)
+            "1.013957": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>', // Edit/Add (PlusSquare)
+            "1.013958": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>', // Trash
+            "1.013959": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7H4v10a2 2 0 0 0 2 2h8"></path><path d="M18 20l2 2l4-4"></path><path d="M18 10a2 2 0 1 1-4 0a2 2 0 0 1 4 0z"></path></svg>', // Cycle/Refresh (RotateCw)
+            "1.013960": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="15" x2="12" y2="18"></line><line x1="10.5" y1="16.5" x2="13.5" y2="16.5"></line></svg>', // FilePlus (New File)
+            "1.013961": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8z"></path><line x1="12" y1="3" x2="12" y2="21"></line></svg>', // Split (SplitSquare)
+            "1.013962": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-4a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4h-4"></path><line x1="12" y1="18" x2="12" y2="6"></line></svg>', // Dollar (Money)
+            "1.012818": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12" y2="17"></line></svg>', // AlertTriangle
+            "1.013967": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-1.6 0-3-1.4-3-3V3h6v15c0 1.6-1.4 3-3 3z"></path><path d="M12 3L6 9h12z"></path></svg>', // Scale (Justice)
+            "1.013975": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.4 16.4a2 2 0 0 0 2.2 2.2L20 13L11 5z"></path><path d="M20 13l-4.6 4.6a2 2 0 0 1-2.2 2.2L4 14l9-9z"></path></svg>', // Handshake (Peace)
+            "1.012819": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="4"></circle><path d="M16 18H8m-4 0v-2a6 6 0 0 1 6-6h2"></path><circle cx="17" cy="7" r="3"></circle></svg>', // Coins (Compensation)
+            "1.012820": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8L9 2l-4 4"></path><path d="M3 18c-1.33 0-2-1.33-2-3s.67-3 2-3h18"></path></svg>', // RotateCcw (Return)
+            "1.012821": '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78l1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>', // Heart (Donation)
+        };
+
+        const tthcData = tthcList.map(item => {
+            const [maSo, tenThuTuc] = item.split(" - ");
+            return { maSo, tenThuTuc, icon: tthcIcons[maSo] || '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>' }; // Default icon
+        });
+
+        // ----------------------------------------------------------------------
+        // CÁC HÀM XỬ LÝ CHÍNH (Đã cập nhật renderTthcList)
+        // ----------------------------------------------------------------------
+
+        function determineM4Action(query) {
+            const lowerQuery = query.toLowerCase();
+            let action = "kiểm tra lại nội dung";
+
+            if (lowerQuery.includes('google drive') || lowerQuery.includes('drive')) {
+                action = "Lưu trữ bản nháp trên Google Drive cá nhân";
+            } else if (lowerQuery.includes('google docs') || lowerQuery.includes('docs') || lowerQuery.includes('đồng bộ')) {
+                action = "Lưu trữ bản nháp trên Docs để chỉnh sửa đồng bộ với đồng nghiệp";
+            } else if (lowerQuery.includes('trình ký')) {
+                action = "Chuẩn bị để trình ký ngay lập tức";
+            } else if (lowerQuery.includes('email') || lowerQuery.includes('gửi mail')) {
+                action = "Gửi bản nháp qua email cho Phòng ban liên quan để lấy ý kiến";
+            } else if (lowerQuery.includes('chia sẻ')) {
+                action = "Lưu trữ trên Docs và chia sẻ ngay với người yêu cầu";
+            } else if (lowerQuery.includes('lưu trữ') && lowerQuery.includes('chia sẻ')) {
+                 action = "Lưu trữ và chia sẻ ngay lập tức theo yêu cầu đã nêu";
+            }
+            
+            if (action === "kiểm tra lại nội dung" && query.length > 30) {
+                 action = "kiểm tra lại nội dung trước khi ban hành";
+            }
+            
+            return action;
+        }
+
+
+        function renderTthcList() {
+            const listContainer = document.getElementById('tthc-list');
+            // Kiểm tra và khởi tạo danh sách nếu có dữ liệu
+            if (tthcData && tthcData.length > 0) {
+                listContainer.innerHTML = tthcData.map((item, index) => `
+                    <button 
+                        data-tthc-name="${item.tenThuTuc}"
+                        class="tthc-button button-with-effect text-xs py-2 px-3 rounded-lg transition duration-150 ease-in-out"
+                        onclick="selectTthc('${item.tenThuTuc.replace(/'/g, "\\'")}')"
+                    >
+                        <span class="border-line top-line"></span>
+                        <span class="border-line right-line"></span>
+                        <span class="border-line bottom-line"></span>
+                        <span class="border-line left-line"></span>
+                        
+                        <span class="icon-wrapper">
+                            ${item.icon}
+                        </span>
+                        <span class="tthc-text">${item.tenThuTuc}</span>
+                    </button>
+                `).join('');
+            } else {
+                 listContainer.innerHTML = '<p class="text-center text-red-500 italic">Lỗi: Không tìm thấy dữ liệu thủ tục hành chính để hiển thị.</p>';
+            }
+        }
+
+        function selectTthc(tthcName) {
+            selectedTthc = tthcName;
+            
+            document.querySelectorAll('.tthc-button').forEach(btn => {
+                if (btn.getAttribute('data-tthc-name') === tthcName) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+            updateDisplayTitle(); 
+        }
+
+        function selectAction(actionName) {
+            selectedAction = actionName;
+            document.querySelectorAll('.func-button').forEach(btn => {
+                if (btn.getAttribute('data-action') === actionName) {
+                    btn.classList.add('selected');
+                    btn.style.borderColor = btn.style.backgroundColor;
+                } else {
+                    btn.classList.remove('selected');
+                    btn.style.borderColor = '#e5e7eb'; 
+                }
+            });
+            updateDisplayTitle();
+        }
+        
+        function updateDisplayTitle() {
+            const tthcDisplay = selectedTthc ? `${selectedTthc}` : `[Chưa chọn TTHC]`;
+            const actionDisplay = selectedAction ? ` | Hành động: ${selectedAction}` : ``;
+            document.getElementById('selected-tthc-name').innerHTML = `<span class="text-blue-600 font-extrabold">${tthcDisplay}</span>${actionDisplay}`;
+        }
+
+
+        /**
+         * Hàm Phân loại yêu cầu người dùng và Sinh Prompt Tối Ưu
+         */
+        async function generateOptimizedPrompt() {
+            const yeuCauGoc = document.getElementById('user-query-input').value.trim();
+            const resultContainer = document.getElementById('generated-prompt-output');
+            const copyButton = document.getElementById('copy-button');
+            const button = document.getElementById('execute-button');
+            const buttonText = document.getElementById('button-text');
+            const spinner = document.getElementById('loading-spinner');
+
+            const minConditionMet = selectedAction || selectedTthc || yeuCauGoc;
+            
+            if (!minConditionMet) {
+                resultContainer.innerHTML = '<p class="text-center text-red-600 italic">⚠️ Vui lòng cung cấp ít nhất một đầu vào (TTHC, Hành động, hoặc Yêu cầu) để xây dựng câu lệnh!</p>';
+                copyButton.classList.remove('hidden'); // Giữ nút copy hiển thị
+                return;
+            }
+
+            button.disabled = true;
+            buttonText.textContent = 'ĐANG XỬ LÝ DỮ LIỆU...';
+            spinner.classList.remove('hidden');
+            
+            let promptType = selectedAction;
+            if (!promptType && yeuCauGoc) {
+                 promptType = yeuCauGoc.toLowerCase().includes('công văn') ? 'Công văn' : 
+                              yeuCauGoc.toLowerCase().includes('tờ trình') ? 'Tờ trình' : 
+                              yeuCauGoc.toLowerCase().includes('báo cáo') ? 'Báo cáo' :
+                              'Rà soát Pháp lý'; 
+            } else if (!promptType) {
+                 promptType = 'Trình tự Thủ tục'; 
+            }
+
+            const generatorFunction = functionalPrompts[promptType];
+            const m4Action = determineM4Action(yeuCauGoc);
+
+            let finalYeuCau = yeuCauGoc;
+            const tthcTag = selectedTthc ? `[TTHC: ${selectedTthc}]` : '';
+            
+            if (selectedTthc && !yeuCauGoc.includes(selectedTthc)) {
+                 finalYeuCau = `${tthcTag} - ${yeuCauGoc}`;
+            } else if (selectedTthc && yeuCauGoc.trim() === '') {
+                 finalYeuCau = `${tthcTag}`;
+            }
+
+            const generatedPrompt = generatorFunction(finalYeuCau.trim(), m4Action); 
+            
+            let rawPromptContent = generatedPrompt.replace(/\n/g, '\n').replace(/<br>/g, '\n').replace(/<span.*?>(.*?)<\/span>/g, '$1').replace(/\*\*(.*?)\*\*/g, '$1').trim(); 
+            rawPromptContent += `\n\n**NGUỒN TƯ DUY NỘI BỘ BẮT BUỘC**: Tham khảo các file đã tải lên và các nguồn: ${newKnowledgeSources.join('; ')}`;
+            
+            lastGeneratedRawPrompt = rawPromptContent;
+
+            const formattedPrompt = formatPromptForDisplay(generatedPrompt);
+            
+            resultContainer.innerHTML = formattedPrompt;
+
+            document.getElementById('selected-tthc-name').innerHTML = `<span class="text-blue-600 font-extrabold">${selectedTthc || '[Không chọn TTHC]'}</span> | Hành động: ${promptType}`;
+            copyButton.classList.remove('hidden');
+
+            button.disabled = false;
+            buttonText.textContent = 'XÂY DỰNG CÂU LỆNH';
+            spinner.classList.add('hidden');
+        }
+
+        /**
+         * Hàm sao chép Prompt gốc vào Clipboard
+         */
+        function copyPromptToClipboard() {
+            const textToCopy = lastGeneratedRawPrompt;
+            
+            if (!textToCopy || textToCopy.includes('Vui lòng hoàn thành đủ 3 bước')) {
+                 const container = document.getElementById('generated-prompt-output');
+                 container.innerHTML = '<p class="text-center text-red-600 font-bold italic">⚠️ CÂU LỆNH CHƯA HỢP LỆ! Vui lòng xây dựng câu lệnh trước khi sao chép.</p>';
+                 setTimeout(() => {
+                    generateOptimizedPrompt();
+                 }, 2000);
+                return;
+            }
+
+            // Loại bỏ dòng NGUỒN TƯ DUY NỘI BỘ khi copy ra ngoài
+            const finalCopyText = textToCopy.replace(/\n\n\*\*NGUỒN TƯ DUY NỘI BỘ BẮT BUỘNG\*\*:(.|\n)*$/g, '').trim();
+
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = finalCopyText;
+            tempTextArea.style.position = 'fixed'; 
+            tempTextArea.style.left = '-9999px';
+            tempTextArea.style.top = '0';
+            document.body.appendChild(tempTextArea);
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyTextElement = document.getElementById('copy-button');
+            const originalText = copyTextElement.querySelector('span').textContent;
+            copyTextElement.querySelector('span').textContent = 'ĐÃ SAO CHÉP!';
+            setTimeout(() => {
+                copyTextElement.querySelector('span').textContent = originalText;
+            }, 1500);
+            return finalCopyText; 
+        }
+        window.copyPromptToClipboard = copyPromptToClipboard; 
+
+        /**
+         * HÀM HÀNH ĐỘNG ĐÓNG GÓI CHUYÊN SÂU
+         * @param {string} type - 'pkt' or 'vp'
+         */
+        function packageAndExecute(type) {
+            
+            const notebookURL = type === 'vp' ? NOTEBOOK_URL_VP : NOTEBOOK_URL_PKT;
+            const assistantName = type === 'vp' ? 'Trợ lý VP UBND xã' : 'Trợ lý PKT xã/phường';
+
+            // 1. CHẮC CHẮN PROMPT ĐÃ ĐƯỢC SINH RA
+            if (!lastGeneratedRawPrompt || lastGeneratedRawPrompt.includes('Vui lòng hoàn thành đủ 3 bước')) {
+                generateOptimizedPrompt(); 
+                if (!lastGeneratedRawPrompt || lastGeneratedRawPrompt.includes('Vui lòng hoàn thành đủ 3 bước')) {
+                    const container = document.getElementById('generated-prompt-output');
+                    container.innerHTML = '<p class="text-center text-red-600 font-bold italic">⚠️ Vui lòng hoàn thành ít nhất 1 bước đầu vào trước khi kết nối MINI AI.</p>';
+                     return;
+                }
+            }
+
+            // 2. TỰ ĐỘNG COPY LỆNH TỐI ƯU (đã loại bỏ chỉ thị ngầm)
+            const copiedPrompt = copyPromptToClipboard();
+
+            // 3. MỞ NOTEBOOKLM VÀ YÊU CẦU THỰC THI (thông báo hướng dẫn)
+            window.open(notebookURL, '_blank');
+            
+            // 4. THÔNG BÁO THỰC THI CHUYÊN NGHIỆP
+            const resultContainer = document.getElementById('generated-prompt-output');
+            resultContainer.innerHTML = `
+                <div class="text-center text-green-700 p-4">
+                    <p class="font-bold text-lg mb-2">✅ ĐÃ SAO CHÉP CÂU LỆNH TỐI ƯU THÀNH CÔNG!</p>
+                    <p class="text-sm">MINI AI đã mở ${assistantName} (Link: <a href="${notebookURL}" target="_blank" class="text-blue-500 underline">Mở NotebookLM</a>).</p>
+                    <p class="text-sm mt-1 font-bold text-red-600">Bước cuối cùng: Vui lòng chuyển sang tab NotebookLM vừa mở và <span class="bg-yellow-200 px-1 rounded">DÁN (Ctrl+V)</span> câu lệnh vào Chatbox để AI thực thi ngay lập tức.</p>
+                </div>
+                <hr class="my-4">
+                ${formatPromptForDisplay(copiedPrompt)}
+            `;
+            lastGeneratedRawPrompt = copiedPrompt; 
+        }
+        window.packageAndExecute = packageAndExecute;
+
+
+        // ----------------------------------------------------------------------
+        // CÁC HÀM KHÁC (Giữ nguyên logic)
+        // ----------------------------------------------------------------------
+        let lastGeneratedRawPrompt = ""; // Khởi tạo lại
+        const newKnowledgeSources = [
+            "https://docs.google.com/document/d/1GXxouhNvUonOyQ-QuJUJkxjn-rQ_ec3OvMZL19Xc868/edit",
+            "https://docs.google.com/document/d/1O8NdQF1ztMC5yVYak3rWCbYIvlSj4m85gr1jTfxF6Xc/edit"
+        ];
+        const primaryLegalTags = `
+        **QUY TẮC PHÁP LÝ**: ƯU TIÊN SỬ DỤNG Luật Đất đai 2024 (Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành). Nếu có mâu thuẫn, áp dụng Luật chuyên ngành (Luật Đất đai 2024). KHÔNG sử dụng hoặc trích dẫn dữ liệu Mật.
+        `;
+
+        const functionalPrompts = {
+            "Trình tự Thủ tục": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang cần rà soát quy trình để hướng dẫn người dân cho thủ tục [${yeuCau.trim()}].
+# (YÊU CẦU): Hãy trình bày tổng quan và chi tiết **Trình tự Thủ tục** thực hiện đảm bảo quy định hiện hành (Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành).
+# (CÁC BƯỚC): 1. Xác định đúng thủ tục. 2. Liệt kê các bước thực hiện tuần tự. 3. Với mỗi bước, nêu rõ cơ quan chủ trì, cơ quan phối hợp, và kết quả đầu ra.
+# (MỤC TIÊU CUỐI CÙNG): Xuất **Sơ đồ quy trình** (dạng văn bản) và **Checklist các mốc thời gian**. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Hồ sơ, Giấy tờ": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang cần chuẩn bị bộ hồ sơ hoàn chỉnh cho thủ tục [${yeuCau.trim()}].
+# (YÊU CẦU): Hãy liệt kê chi tiết **Hồ sơ, Giấy tờ** cần thiết để nộp. Lưu ý các giấy tờ cần được **công chứng/chứng thực** (nếu có).
+# (CÁC BƯỚC): 1. Xác định thành phần hồ sơ theo Nghị định 226/2025/NĐ-CP. 2. Phân loại giấy tờ: bắt buộc, thay thế (nếu có), và giấy tờ phải công chứng.
+# (MỤC TIÊU CUỐI CÙNG): Xuất **Bảng kê Hồ sơ** dưới dạng Checklist, có ghi chú rõ ràng về các **Biểu Mẫu** cần điền. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Công văn": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang soạn Công văn gấp.
+# (YÊU CẦU): Soạn Công văn [Trích yếu: ${yeuCau.trim()}] gửi [Đơn vị/Cấp có thẩm quyền]. Nội dung phải chứa thông tin được cung cấp trong yêu cầu.
+# (CÁC BƯỚC): 1. Phân tích yêu cầu và xác định căn cứ pháp lý liên quan. 2. Soạn nội dung theo cấu trúc hành chính. 3. Thêm bảng căn cứ pháp lý.
+# (MỤC TIÊU CUỐI CÙNG): Xuất Công văn chuẩn **Nghị định 30/2020/NĐ-CP** (về thể thức) + Bảng căn cứ chi tiết + **Checklist Pháp lý**. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Tờ trình": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang lập Tờ trình để trình cấp trên.
+# (YÊU CẦU): Soạn Tờ trình về [Nội dung: ${yeuCau.trim()}]. Trình [UBND cấp xã/huyện]. Tờ trình phải chứa thông tin được cung cấp trong yêu cầu.
+# (CÁC BƯỚC): 1. Xác định thẩm quyền giải quyết. 2. Tra cứu căn cứ pháp lý mới nhất. 3. Xây dựng Tờ trình theo thể thức hành chính, tập trung vào tính thuyết phục.
+# (MỤC TIÊU CUỐI CÙNG): Xuất Tờ trình chuẩn **Nghị định 30/2020/NĐ-CP, Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành** + Checklist các điểm cần điền chi tiết. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Báo cáo": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang soạn Báo cáo định kỳ/đột xuất.
+# (YÊU CẦU): Soạn Báo cáo về [Công VIệc, Tiến độ, yêu cầu thực hiện, Báo cáo nhiệm vụ Kinh tế]: ${yeuCau.trim()}. Nội dung Báo cáo phải phản ánh tình hình giải quyết công việc.
+# (CÁC BƯỚC): 1. Xác định các chỉ tiêu liên quan. 2. Trích đúng Điều/Khoản/Điểm từ VB mới nhất. 3. Đề xuất giải pháp.
+# (MỤC TIÊU CUỐI CÙNG): Xuất Báo cáo chuẩn thể thức hành chính, kèm theo **Bảng tổng hợp số liệu** và **Danh mục Vướng mắc/Kiến nghị** có trích dẫn pháp lý. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Dự thảo Quyết định": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang lập Dự thảo Quyết định để trình Chủ tịch UBND xã.
+# (YÊU CẦU): Lập Dự thảo Quyết định về [Nội dung: ${yeuCau.trim()}]. Quyết định phải có đầy đủ các yếu tố: Căn cứ pháp lý, Xét đề nghị, Quyết định và Điều khoản thi hành.
+# (CÁC BƯỚC): 1. Xác định đúng thẩm quyền ban hành Quyết định (Luật tổ chức chính quyền địa Phương 2025, Luật Đất đai năm 2024,Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành). 2. Xây dựng Căn cứ Pháp lý (Luật Đất đai 2024, NĐ hợp nhất, Quyết định UBND tỉnh Đồng Nai(còn hiệu lực)...). 3. Soạn thảo các Điều khoản cụ thể.
+# (MỤC TIÊU CUỐI CÙNG): Xuất Dự thảo Quyết định chuẩn **Luật đất đai, Nghị định 30/2020/NĐ-CP, Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành** + **Bảng Kiểm tra Nguồn Pháp lý** để tôi thẩm định. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+            "Rà soát Pháp lý": (yeuCau, m4Action) => `
+# (VAI TRÒ): Tôi, Chuyên viên Phòng Kinh tế xã, đang thực hiện rà soát pháp lý chuyên sâu.
+# (YÊU CẦU): Thực hiện Rà soát pháp lý cho [Văn bản/Hồ sơ/Yêu cầu: ${yeuCau.trim()}].
+# (CÁC BƯỚC): 1. Phân tích nội dung và đối chiếu từng điều khoản với Luật Đất đai 2024 và **các Nghị định 151, 226/2025/NĐ-CP và các Quy định hiện hành**. 2. Kiểm tra tính hiệu lực của từng căn cứ pháp lý được trích dẫn. 3. Đề xuất hành động.
+# (MỤC TIÊU CUỐI CÙNG): Xuất: (A) **Bảng Kiểm Pháp Lý**. (B) **Đề xuất sửa đổi chi tiết**. (C) Nếu vượt thẩm quyền → ghi rõ **“CHUYỂN PHÒNG PHÁP CHẾ”**. Bắt buộc thực hiện **${m4Action}** sau khi soạn thảo.
+# (GIỚI HẠN & RÀNG BUỘC): ${primaryLegalTags}
+`,
+        };
+
+        function formatPromptForDisplay(promptText) {
+            let htmlContent = promptText.replace(/\n/g, '<br>');
+
+            const tags = ['#(VAI TRÒ)', '#(YÊU CẦU)', '#(CÁC BƯỚC)', '#(MỤC TIÊU CUỐL CÙNG)', '#(GIỚI HẠN & RÀNG BUỘC)'];
+            tags.forEach(tag => {
+                const regex = new RegExp(tag.replace('(', '\\(').replace(')', '\\)'), 'g');
+                htmlContent = htmlContent.replace(regex, `<span class="text-blue-600 font-bold">${tag}</span>`); 
+            });
+
+            htmlContent = htmlContent.replace(/\[(.*?)\]/g, (match, p1) => 
+                `<span class="text-red-500 font-bold">[${p1}]</span>`
+            );
+            
+            htmlContent = htmlContent.replace(/Nghị định 30\/2020\/NĐ-CP/g, `<span class="text-green-600 font-bold">Nghị định 30/2020/NĐ-CP</span>`);
+            htmlContent = htmlContent.replace(/Luật Đất đai 2024/g, `<span class="text-green-600 font-bold">Luật Đất đai 2024</span>`);
+            htmlContent = htmlContent.replace(/VĂN BẢN HỢP NHẤT NĐ 151 và NĐ 226\/2025\/NĐ-CP/g, `<span class="text-purple-600 font-extrabold">VĂN BẢN HỢP NHẤT NĐ 151 và NĐ 226/2025/NĐ-CP</span>`);
+            htmlContent = htmlContent.replace(/Bắt buộc thực hiện (.*?) sau khi soạn thảo./g, (match) => 
+                `<span class="text-orange-600 font-bold">${match}</span>`
+            ); 
+
+            return htmlContent;
+        }
+
+        function selectText(containerid) {
+            const container = document.getElementById(containerid);
+            if (!container || !lastGeneratedRawPrompt) return; 
+
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(container);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+        window.selectText = selectText;
+
+
+        // ----------------------------------------------------------------------
+        // KHỞI TẠO
+        // ----------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            // Đã đưa renderTthcList vào đây để đảm bảo nó chạy sau khi DOMContentLoaded
+            renderTthcList();
+            document.getElementById('execute-button').addEventListener('click', generateOptimizedPrompt);
+        });
+    </script>
+</body>
+</html>
